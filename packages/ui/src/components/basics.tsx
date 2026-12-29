@@ -54,7 +54,7 @@ export function Kbd({ className, ...props }: ComponentProps<'kbd'>) {
   );
 }
 
-export const badgeStyles = cva('inline-flex h-badge min-w-badge max-w-full shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-mark px-1.5 text-small-medium tabular-nums', {
+export const badgeStyles = cva('inline-flex h-badge min-w-badge max-w-full shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-full px-2 text-small-medium tabular-nums', {
   variants: {
     tone: {
       neutral: 'bg-chip text-text-secondary',

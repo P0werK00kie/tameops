@@ -75,18 +75,6 @@
   animation: step-in 200ms cubic-bezier(0, 0, 0.2, 1) both;
 }
 
-@utility palette-steel {
-  --accent: var(--steel-accent);
-  --accent-text: var(--steel-accent-text);
-  --accent-soft: var(--steel-accent-soft);
-  --accent-border: var(--steel-accent-border);
-  --primary: var(--steel-primary);
-  --primary-text: var(--steel-primary-text);
-  --text-accent: var(--steel-text-accent);
-  --focus: var(--steel-text-accent);
-  --focus-ring: var(--steel-focus-ring);
-}
-
 @utility tap-area {
   @media (pointer: coarse) {
     &::after {
@@ -109,25 +97,13 @@ code {
 }
 
 @utility glass {
-  background-color: var(--surface);
-  box-shadow: inset 0 1px 0 0 var(--glass-edge), var(--shadow-menu);
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    &:where(:not(.sticky)) {
-      background-color: var(--glass);
-      -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.6);
-      backdrop-filter: blur(var(--blur-glass)) saturate(1.6);
-    }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    background-color: var(--surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  background-color: var(--glass);
+  box-shadow: var(--shadow-menu);
 }
 
 @utility glass-pane {
-  background-color: var(--surface);
-  box-shadow: inset 0 1px 0 0 var(--glass-edge), var(--shadow-menu);
+  background-color: var(--glass-pane);
+  box-shadow: var(--shadow-menu);
 }
 
 @utility content-visibility-auto {

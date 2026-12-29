@@ -55,7 +55,7 @@ function ChatWidgetsHome() {
               type="button"
               aria-current={tab === name ? 'page' : undefined}
               onClick={() => setTab(name)}
-              className={cn('-mb-px border-b-2 pb-3.5 text-body-medium', tab === name ? 'border-text text-text' : 'border-transparent text-text-secondary hover:text-text')}
+              className={cn('-mb-px border-b-2 pb-3.5 text-body-medium', tab === name ? 'border-accent text-text-accent' : 'border-transparent text-text-secondary hover:text-text')}
               data-testid={`chat-tab-${name}`}
             >
               {t(`sites.chat.tab.${name}`)}

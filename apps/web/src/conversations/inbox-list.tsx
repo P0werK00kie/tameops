@@ -318,8 +318,8 @@ function Bulk({ ids, trash, onDone }: { ids: string[]; trash: boolean; onDone: (
   const count = format.number(ids.length);
   return (
     <BulkBar
-      className="min-h-0 min-w-0 flex-1 flex-nowrap rounded-none border-0 bg-transparent p-0 max-sm:flex-wrap max-sm:gap-x-1"
-      actionsClassName="max-sm:gap-0"
+      className="min-h-0 min-w-0 flex-1 flex-nowrap gap-x-2 rounded-none border-0 bg-transparent p-0 max-sm:flex-wrap max-sm:gap-x-1"
+      actionsClassName="gap-0.5 max-sm:gap-0"
       label={t('conversations.bulk.picked', { count })}
       data-testid="bulk-bar"
       actions={
@@ -787,7 +787,7 @@ export function InboxList({
                 onClick={() => toTab(id)}
                 className={cn(
                   '-mb-px flex h-control-lg flex-1 items-center justify-center gap-1.5 border-b-2 text-body-medium transition-colors',
-                  tab === id ? 'border-text text-text' : 'border-transparent text-text-secondary hover:text-text',
+                  tab === id ? 'border-accent text-text-accent' : 'border-transparent text-text-secondary hover:text-text',
                 )}
                 data-testid={`inbox-tab-${id}`}
               >

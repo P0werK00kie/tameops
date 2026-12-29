@@ -40,7 +40,7 @@ function SwitcherBox({ label, detail, chevron }: { label: string; detail: string
         <Icon icon={Building2} size="sm" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col text-start group-data-collapsed/menu:sr-only">
-        <span className="truncate text-caption-medium text-text">{label}</span>
+        <span className="truncate text-small-medium text-text">{label}</span>
         {detail ? <span className="truncate text-caption text-text-secondary">{detail}</span> : null}
       </span>
       {chevron ? <Icon icon={ChevronsUpDown} size="sm" className="shrink-0 text-text-secondary group-data-collapsed/menu:hidden" /> : null}
@@ -48,7 +48,7 @@ function SwitcherBox({ label, detail, chevron }: { label: string; detail: string
   );
 }
 
-const BOX = 'mx-2 mb-2 flex h-10 min-w-0 items-center gap-2 rounded-lg px-1.5 group-data-collapsed/menu:mx-auto group-data-collapsed/menu:size-10 group-data-collapsed/menu:justify-center group-data-collapsed/menu:rounded-full group-data-collapsed/menu:px-0';
+const BOX = 'mx-2 mb-2 flex h-12 min-w-0 items-center gap-2 rounded-md border border-border bg-sidebar-control px-2 group-data-collapsed/menu:mx-auto group-data-collapsed/menu:size-10 group-data-collapsed/menu:justify-center group-data-collapsed/menu:rounded-full group-data-collapsed/menu:px-0';
 
 function Fixed({ label }: { label: string }) {
   return (
@@ -65,7 +65,7 @@ function OnlyOne(props: SubAccountSwitcherProps) {
   if (staff === true) return <SwitcherMenu {...props} />;
   if (props.currentId !== null || !only) return <Fixed label={props.label} />;
   return (
-    <Link to="/s/$subAccountId/$module" params={{ subAccountId: only.id, module: 'home' }} className={cn(BOX, 'transition-colors hover:bg-sidebar-control')} data-testid="sub-account-only">
+    <Link to="/s/$subAccountId/$module" params={{ subAccountId: only.id, module: 'home' }} className={cn(BOX, 'transition-colors hover:border-border-strong')} data-testid="sub-account-only">
       <SwitcherBox label={only.name} detail={undefined} chevron={false} />
     </Link>
   );
@@ -111,7 +111,7 @@ function SwitcherMenu({ currentId, label, detail, onSwitch }: SubAccountSwitcher
   return (
     <Menu onOpenChange={(open) => (open ? setQuery('') : null)}>
       <MenuTrigger asChild>
-        <button type="button" className={cn(BOX, 'transition-colors hover:bg-sidebar-control')} aria-label={`${label}, ${shownDetail ?? t('shell.subAccount.switch')}`} data-testid="sub-account-switcher">
+        <button type="button" className={cn(BOX, 'transition-colors hover:border-border-strong')} aria-label={`${label}, ${shownDetail ?? t('shell.subAccount.switch')}`} data-testid="sub-account-switcher">
           <SwitcherBox label={label} detail={shownDetail} chevron />
         </button>
       </MenuTrigger>

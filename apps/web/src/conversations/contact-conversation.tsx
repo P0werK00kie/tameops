@@ -54,7 +54,7 @@ export function ContactConversation({ contactId, subAccountId }: { contactId: st
   return (
     <section aria-label={t('conversations.contact.conversation')} className="flex min-h-0 flex-1 flex-col overflow-hidden" data-testid="contact-conversation">
       <div className="flex min-h-11 shrink-0 items-end justify-between gap-2 border-b border-border px-4">
-        <span className="-mb-px inline-flex min-h-11 items-center gap-1.5 border-b-2 border-text px-1 text-body-medium text-text">
+        <span className="-mb-px inline-flex min-h-11 items-center gap-1.5 border-b-2 border-accent px-1 text-body-medium text-text-accent">
           <Icon icon={MessagesSquare} size="sm" />
           {t('conversations.contact.tab')}
         </span>

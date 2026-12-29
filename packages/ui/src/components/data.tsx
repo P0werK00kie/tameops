@@ -18,7 +18,7 @@ export function Table({ className, ...props }: ComponentProps<'table'>) {
 }
 
 export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
-  return <thead data-slot="table-header" className={cn('sticky top-0 z-10 bg-surface', className)} {...props} />;
+  return <thead data-slot="table-header" className={cn('sticky top-0 z-10 bg-bg', className)} {...props} />;
 }
 
 export function TableBody(props: ComponentProps<'tbody'>) {
@@ -124,7 +124,7 @@ export function Tag({ removeLabel, onRemove, colour, className, children, ...pro
       data-slot="tag"
       data-colour={isTagColour(colour) ? colour : undefined}
       className={cn(
-        'inline-flex h-tag max-w-full items-center gap-1 rounded-mark px-2 text-tag',
+        'inline-flex h-tag max-w-full items-center gap-1 rounded-full px-2.5 text-tag',
         isTagColour(colour) ? TAG_COLOURS[colour] : 'bg-chip text-text-secondary',
         className,
       )}
@@ -147,7 +147,7 @@ export interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
 
 export function Card({ title, actions, className, children, ...props }: CardProps) {
   return (
-    <section data-slot="card" className={cn('flex min-w-0 flex-col rounded-xl border border-border bg-surface flat:rounded-none flat:border-0 flat:border-b flat:bg-transparent flat:last:border-b-0', className)} {...props}>
+    <section data-slot="card" className={cn('flex min-w-0 flex-col rounded-md border border-border bg-surface shadow-xs flat:shadow-none flat:rounded-none flat:border-0 flat:border-b flat:bg-transparent flat:last:border-b-0', className)} {...props}>
       {title || actions ? (
         <header className="flex min-h-card-header shrink-0 items-center justify-between gap-2 px-4">
           <h2 className="truncate text-heading text-text">{title}</h2>

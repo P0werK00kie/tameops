@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: see LICENSE-EXCEPTION.md and NOTICE
 
-import { BrandMark, Notice, chosenAccent, cn } from '@mados/ui';
+import { BrandMark, Notice } from '@mados/ui';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ToolCallError } from '../../api/tools.ts';
 import { useApp } from '../../app-context.tsx';
@@ -14,9 +14,8 @@ export function SignInFrame({ title, testId, children }: { title: string; testId
     document.title = pageTitle(title, brand.name);
   }, [title, brand.name]);
   const product = brand.name === 'madOps' && brand.logoUrl === undefined;
-  const own = !chosenAccent(brand.colours);
   return (
-    <main className={cn('flex min-h-dvh flex-col bg-surface', own && 'palette-steel')} data-testid={testId}>
+    <main className="flex min-h-dvh flex-col bg-surface" data-testid={testId}>
       <header className="flex items-center px-5 py-5 sm:px-10 sm:py-6">
         <span className="flex min-w-0 items-center gap-2.5">
           {product ? <img src="/marks/madops.svg" alt="" className="size-7" /> : <BrandMark name={brand.name} logoUrl={brand.logoUrl} darkLogoUrl={brand.darkLogoUrl} />}

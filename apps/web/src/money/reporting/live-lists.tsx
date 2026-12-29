@@ -76,7 +76,7 @@ function Tile({ title, count, to, linkLabel, children, testId, className, menu }
   return (
     <Card
       data-testid={testId}
-      className={className}
+      className={cn('@container', className)}
       title={
         <span className="inline-flex items-center gap-2">
           {title}
@@ -85,8 +85,8 @@ function Tile({ title, count, to, linkLabel, children, testId, className, menu }
       }
       actions={
         <AppLink href={to} aria-label={linkLabel} className={cn('flex items-center text-small text-text-accent hover:underline', menu && 'me-7')}>
-          <span className="max-sm:hidden">{linkLabel}</span>
-          <Icon icon={ArrowUpRight} size="sm" className="sm:hidden" />
+          <span className="hidden @xs:inline">{linkLabel}</span>
+          <Icon icon={ArrowUpRight} size="sm" className="@xs:hidden" />
         </AppLink>
       }
     >

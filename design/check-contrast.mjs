@@ -37,6 +37,12 @@ const PAIRS = [
   ['text-muted', 'bg', 'text', 'Subtitles, times and labels on the page'],
   ['text-muted', 'surface', 'text', 'Labels, meta lines and timestamps'],
   ['text-muted', 'sidebar', 'text', 'Main menu group labels', 'menu'],
+  ['text-accent', 'surface-subtle', 'text', 'Links on the page ground'],
+  ['danger', 'surface-subtle', 'text', 'Errors on the page ground'],
+  ['success', 'surface-subtle', 'text', 'Success text on the page ground'],
+  ['warning', 'surface-subtle', 'text', 'Warnings on the page ground'],
+  ['border-control', 'surface-subtle', 'ui', 'Dashed add buttons on the page ground'],
+  ['focus', 'surface-subtle', 'ui', 'Focus ring on the page ground'],
   ['text-muted', 'surface-subtle', 'text', 'Column headers and usage labels'],
   ['text-muted', 'selected', 'text', 'Counts in the active segment'],
   ['text-muted', 'hover', 'text', 'Meta lines in hovered rows'],
@@ -82,6 +88,11 @@ const PAIRS = [
   ['focus', 'sidebar', 'ui', 'Focus ring in the main menu', 'menu'],
   ['sidebar-mark', 'sidebar', 'ui', "Bar on the current main menu item's leading edge, which marks it", 'menu'],
   ['focus', 'accent-soft', 'ui', 'Focus ring in the bulk-action bar'],
+
+  ['surface', 'bar-phone', 'ui', 'Icon on the phone button in the top bar'],
+  ['surface', 'bar-attention', 'ui', 'Icon on the Needs attention button in the top bar'],
+  ['surface', 'bar-notice', 'ui', 'Icon on the Notifications button in the top bar'],
+  ['surface', 'danger', 'text', 'Unread count on the Notifications button'],
 
   ['chart-1', 'surface', 'ui', 'Chart series 1 on a card'],
   ['chart-1', 'bg', 'ui', 'Chart series 1 on the page'],
@@ -166,10 +177,12 @@ try {
   for (const theme of THEMES) {
     console.log(theme);
     for (const [fgName, bgName, kind, where, scope] of PAIRS) {
+      // The main menu always wears the dark theme's colours.
+      const colours = `color.${scope === 'menu' ? 'dark' : theme}`;
       const [top, under] = bgName.split('/');
-      const bg = under ? over(rgba(`color.${theme}.${top}`), rgba(`color.${theme}.${under}`)) : rgba(`color.${theme}.${bgName}`);
-      if (bg.a !== 1) throw new Error(`color.${theme}.${bgName}: a background must be opaque`);
-      const fg = over(rgba(`color.${theme}.${fgName}`), bg);
+      const bg = under ? over(rgba(`${colours}.${top}`), rgba(`${colours}.${under}`)) : rgba(`${colours}.${bgName}`);
+      if (bg.a !== 1) throw new Error(`${colours}.${bgName}: a background must be opaque`);
+      const fg = over(rgba(`${colours}.${fgName}`), bg);
       const r = ratio(fg, bg);
       const ok = r >= MIN[kind];
       const shown = (Math.floor(r * 100) / 100).toFixed(2) + ':1';

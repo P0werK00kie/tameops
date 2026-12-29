@@ -590,14 +590,14 @@ export function DetailsColumn({ editing, subAccountId, top, nameAs = 'h1', nameA
           {tabs.length ? (
             <Tabs defaultValue="fields" className="flex flex-col gap-0 pb-4">
               <TabsList aria-label={t('records.page.detailTabs')} className="mx-4 mt-1 h-auto items-stretch gap-4 rounded-none border-0 border-b border-border bg-transparent p-0">
-                <TabsTrigger value="fields" className="-mb-px h-control flex-none justify-center pointer-coarse:min-w-control rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 text-small-medium text-text-muted hover:text-text data-[state=active]:border-text data-[state=active]:bg-transparent data-[state=active]:text-text data-[state=active]:shadow-none" data-testid="detail-tab-fields">
+                <TabsTrigger value="fields" className="-mb-px h-control flex-none justify-center pointer-coarse:min-w-control rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 text-small-medium text-text-muted hover:text-text data-[state=active]:border-accent data-[state=active]:bg-transparent data-[state=active]:text-text-accent data-[state=active]:shadow-none" data-testid="detail-tab-fields">
                   {t('records.page.allFields')}
                 </TabsTrigger>
                 {tabs.map((tab) => (
                   <TabsTrigger
                     key={tab.id}
                     value={tab.id}
-                    className="-mb-px h-control flex-none justify-center pointer-coarse:min-w-control rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 text-small-medium text-text-muted hover:text-text data-[state=active]:border-text data-[state=active]:bg-transparent data-[state=active]:text-text data-[state=active]:shadow-none"
+                    className="-mb-px h-control flex-none justify-center pointer-coarse:min-w-control rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 text-small-medium text-text-muted hover:text-text data-[state=active]:border-accent data-[state=active]:bg-transparent data-[state=active]:text-text-accent data-[state=active]:shadow-none"
                     data-testid={`detail-tab-${tab.id}`}
                   >
                     {tab.label}

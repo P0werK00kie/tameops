@@ -19,7 +19,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        '-mb-px inline-flex h-control items-center gap-1.5 border-b-2 border-transparent px-1 text-body-medium text-text-muted transition-colors hover:text-text disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-text data-[state=active]:text-text',
+        '-mb-px inline-flex h-control items-center gap-1.5 border-b-2 border-transparent px-1 text-body-medium text-text-muted transition-colors hover:text-text disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-accent data-[state=active]:text-text-accent',
         className,
       )}
       {...props}

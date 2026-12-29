@@ -141,7 +141,7 @@ export function ModuleTabs({ subAccountId, module, title, lead }: { subAccountId
   );
   const shown = tabs.slice(0, fit);
   const more = tabs.slice(fit);
-  const tabLook = (current: boolean) => cn('flex shrink-0 items-end border-b-2 transition-colors pointer-coarse:min-h-control', current ? 'border-text text-text' : 'border-transparent text-text-secondary hover:text-text');
+  const tabLook = (current: boolean) => cn('flex shrink-0 items-end border-b-2 transition-colors pointer-coarse:min-h-control', current ? 'border-accent text-text-accent' : 'border-transparent text-text-secondary hover:text-text');
   const pageItem = (page: Page, indent = false) => (
     <MenuItem key={page.id} asChild>
       <TabLink subAccountId={subAccountId} path={page.path} aria-current={page.id === currentPage ? 'page' : undefined} className={cn(indent && 'ps-5', page.id === currentPage && 'text-text-accent')} data-testid={`module-page-${page.id}`}>

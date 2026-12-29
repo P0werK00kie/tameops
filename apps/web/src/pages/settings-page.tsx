@@ -295,7 +295,7 @@ function SettingsTabs({ subAccountId, open, tabs }: { subAccountId: string; open
           to="/s/$subAccountId/settings/$section"
           params={{ subAccountId, section: id }}
           aria-current={id === open ? 'page' : undefined}
-          className={cn('-mb-px inline-flex h-control shrink-0 items-center border-b-2 px-1 text-body-medium whitespace-nowrap transition-colors', id === open ? 'border-text text-text' : 'border-transparent text-text-muted hover:text-text')}
+          className={cn('-mb-px inline-flex h-control shrink-0 items-center border-b-2 px-1 text-body-medium whitespace-nowrap transition-colors', id === open ? 'border-accent text-text-accent' : 'border-transparent text-text-muted hover:text-text')}
           data-testid={`settings-tab-${id}`}
         >
           {t(settingsSectionText(id).name)}

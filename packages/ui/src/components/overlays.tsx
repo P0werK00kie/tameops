@@ -19,7 +19,7 @@ export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 
 function Overlay({ className, ...props }: ComponentProps<typeof DialogPrimitive.Overlay>) {
-  return <DialogPrimitive.Overlay data-slot="overlay" className={cn('fixed inset-0 z-50 bg-text/15', className)} {...props} />;
+  return <DialogPrimitive.Overlay data-slot="overlay" className={cn('fixed inset-0 z-50 bg-scrim', className)} {...props} />;
 }
 
 interface PanelText {
@@ -114,7 +114,7 @@ function focusFirstField(handler: ((event: Event) => void) | undefined) {
 export function DialogContent({ title, description, hideHeader, closeLabel, className, children, onInteractOutside, onOpenAutoFocus, ...props }: DialogContentProps) {
   return (
     <DialogPrimitive.Portal>
-      <Overlay className="bg-text-secondary/60 backdrop-blur-lg" />
+      <Overlay />
       <DialogPrimitive.Content
         data-slot="dialog"
         onInteractOutside={keepOpenForToast(onInteractOutside)}
@@ -151,9 +151,9 @@ export function SheetContent({ title, description, hideHeader, closeLabel, side 
         data-slot="sheet"
         onInteractOutside={keepOpenForToast(onInteractOutside)}
         className={cn(
-          'fixed inset-y-0 z-50 flex w-100 max-w-full flex-col gap-4 overflow-y-auto p-4 md:inset-y-2 md:rounded-xl',
+          'fixed inset-y-0 z-50 flex w-100 max-w-full flex-col gap-4 overflow-y-auto p-4',
           PANE,
-          side === 'end' ? 'end-0 max-md:border-y-0 max-md:border-e-0 md:end-2' : 'start-0 max-md:border-y-0 max-md:border-s-0 md:start-2',
+          side === 'end' ? 'end-0 border-y-0 border-e-0' : 'start-0 border-y-0 border-s-0',
           className,
         )}
         {...props}

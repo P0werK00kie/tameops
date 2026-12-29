@@ -22,7 +22,7 @@ export function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bg">
       {session ? (
-        <div data-menu className="w-sidebar pt-2">
+        <div data-menu className="dark flex w-sidebar flex-col rounded-md bg-sidebar pt-2 text-text">
           <SubAccountSwitcher currentId={null} label={t('shell.subAccount.switch')} />
         </div>
       ) : (

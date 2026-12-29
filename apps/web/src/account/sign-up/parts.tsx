@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: see LICENSE-EXCEPTION.md and NOTICE
 
-import { BrandMark, Icon, Input, Label, chosenAccent, cn } from '@mados/ui';
+import { BrandMark, Icon, Input, Label, cn } from '@mados/ui';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
 import { type ClipboardEvent, type KeyboardEvent, type ReactNode, type RefObject, useEffect, useRef } from 'react';
@@ -21,10 +21,9 @@ function Wordmark() {
 }
 
 export function Shell({ children, signIn = true }: { children: ReactNode; signIn?: boolean }) {
-  const { t, brand } = useApp();
-  const own = !chosenAccent(brand.colours);
+  const { t } = useApp();
   return (
-    <main className={cn('flex min-h-dvh flex-col bg-surface', own && 'palette-steel')}>
+    <main className="flex min-h-dvh flex-col bg-surface">
       <header className="flex items-center justify-between gap-4 px-5 py-5 sm:px-10 sm:py-6">
         <Wordmark />
         {signIn ? (

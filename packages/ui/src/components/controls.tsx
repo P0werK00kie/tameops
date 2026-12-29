@@ -74,14 +74,14 @@ export function Switch({ className, ...props }: ComponentProps<typeof SwitchPrim
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        'peer tap-area inline-flex h-5 w-9 shrink-0 items-center rounded-full pointer-coarse:relative border border-border-control bg-surface transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-accent data-[state=checked]:bg-accent',
+        'peer tap-area inline-flex h-5 w-9 shrink-0 items-center rounded-full pointer-coarse:relative border border-border-control bg-border-control transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-accent data-[state=checked]:bg-accent',
         className,
       )}
       {...props}
     >
       <SwitchPrimitive.Thumb
         className={cn(
-          'pointer-events-none block size-3.5 rounded-full bg-border-control transition-transform',
+          'pointer-events-none block size-3.5 rounded-full bg-surface transition-transform',
           'translate-x-0.5 data-[state=checked]:translate-x-4.5 data-[state=checked]:bg-accent-text',
           'rtl:-translate-x-0.5 rtl:data-[state=checked]:-translate-x-4.5',
         )}

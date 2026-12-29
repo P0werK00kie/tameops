@@ -50,7 +50,7 @@ export function NavItem({ icon, label, count, current = false, asChild = false, 
       className={cn(
         'group/nav relative flex h-nav-item shrink-0 items-center gap-2 rounded-mark px-2 text-body-medium text-text-secondary transition-colors hover:bg-hover hover:text-text',
         'aria-[current=page]:bg-selected aria-[current=page]:text-text-accent',
-        'menu:rounded-mark menu:hover:bg-sidebar-control menu:aria-[current=page]:bg-sidebar-selected menu:aria-[current=page]:text-sidebar-selected-text menu:aria-[current=page]:shadow-raised',
+        'menu:rounded-mark menu:hover:bg-sidebar-control menu:aria-[current=page]:bg-sidebar-selected menu:aria-[current=page]:text-sidebar-selected-text',
         'group-data-collapsed/menu:justify-center group-data-collapsed/menu:px-0',
         className,
       )}
@@ -121,7 +121,7 @@ export function EmptyState({ icon, title, description, action, size = 'card', cl
   const page = size === 'page';
   return (
     <div data-slot="empty-state" className={cn('flex flex-col items-center justify-center text-center', page ? 'gap-6 px-6 py-20' : 'gap-3 px-6 py-10', className)} {...props}>
-      <span className={cn('inline-flex items-center justify-center rounded-lg border border-border bg-surface text-text-secondary shadow-xs', page ? 'size-12' : 'size-10')}>
+      <span className={cn('inline-flex items-center justify-center rounded-full bg-accent-soft text-text-accent', page ? 'size-12' : 'size-10')}>
         <Icon icon={icon} className={page ? 'size-icon-lg' : undefined} />
       </span>
       <div className={cn('flex flex-col gap-1', page ? 'max-w-100' : 'max-w-90')}>

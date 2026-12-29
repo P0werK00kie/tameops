@@ -13,12 +13,12 @@ export const buttonStyles = cva(
     variants: {
       variant: {
         primary: 'bg-primary text-primary-text shadow-xs hover:bg-primary/90',
-        secondary: 'border border-border bg-surface text-text shadow-xs hover:bg-hover',
+        secondary: 'border border-border-strong bg-surface text-text shadow-xs hover:bg-hover',
         ghost: 'text-text-secondary hover:bg-hover hover:text-text',
-        danger: 'border border-border bg-surface text-danger shadow-xs hover:bg-danger-soft',
+        danger: 'border border-border-strong bg-surface text-danger shadow-xs hover:bg-danger-soft',
       },
       size: {
-        md: 'h-control px-2.5',
+        md: 'h-control px-3.5',
         sm: 'h-control-sm px-2 text-control-sm',
         lg: 'h-control-lg px-4',
         icon: 'size-control',

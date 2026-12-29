@@ -66,8 +66,8 @@ export function pageOfNotification(about: NotificationAbout | null): string | nu
   return route === null ? null : route.replace('$subAccountId', about.subAccountId).replace('$recordId', about.id);
 }
 
-const COUNTED = 'relative max-md:w-control max-md:px-0';
-const COUNT = 'max-md:pointer-events-none max-md:absolute max-md:-end-0.5 max-md:top-0.5';
+const COUNTED = 'relative rounded-full text-surface hover:text-surface';
+const COUNT = 'pointer-events-none absolute -end-2 -top-1.5 border border-surface bg-danger px-1 text-caption-medium text-surface';
 
 const errorOf = (caught: unknown) => (caught instanceof ToolCallError ? caught : new ToolCallError({ code: 'internal', message: String(caught) }));
 
@@ -178,10 +178,10 @@ function NeedsAttentionPopover({ list, names, decided }: { list: Shown<{ items: 
     <Popover open={open} onOpenChange={setOpen}>
       <Tooltip label={t('shell.needsAttention.label')}>
         <PopoverTrigger asChild>
-          <Button variant="ghost" size={items.length ? 'sm' : 'icon'} className={cn('h-control rounded-full px-2', COUNTED)} aria-label={t('shell.needsAttention.count', { count: items.length })} data-testid="needs-attention">
+          <Button variant="ghost" size="icon-sm" className={cn(COUNTED, 'bg-bar-attention hover:bg-bar-attention/90')} aria-label={t('shell.needsAttention.count', { count: items.length })} data-testid="needs-attention">
             <Icon icon={CircleAlert} />
             {items.length ? (
-              <Badge tone="warning" className={COUNT}>
+              <Badge tone="danger" className={COUNT}>
                 {items.length}
               </Badge>
             ) : null}
@@ -265,10 +265,10 @@ function NotificationsSheet({ list, onRead, places }: { list: Shown<Notification
     <Sheet open={open} onOpenChange={setOpen}>
       <Tooltip label={t('shell.notifications.label')}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size={unread ? 'sm' : 'icon'} className={cn('h-control rounded-full', COUNTED)} aria-label={t('shell.notifications.count', { count: unread })} data-testid="notifications">
+          <Button variant="ghost" size="icon-sm" className={cn(COUNTED, 'bg-bar-notice hover:bg-bar-notice/90')} aria-label={t('shell.notifications.count', { count: unread })} data-testid="notifications">
             <Icon icon={Bell} />
             {unread ? (
-              <Badge tone="accent" className={COUNT}>
+              <Badge tone="danger" className={COUNT}>
                 {unread}
               </Badge>
             ) : null}

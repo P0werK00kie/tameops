@@ -21,7 +21,7 @@ export interface StatProps {
 
 export function Stat({ label, value, change, hint, icon, loading = false, interactive = false, className }: StatProps) {
   return (
-    <div data-slot="stat" className={cn('flex min-w-0 flex-col gap-1 rounded-lg border border-border bg-surface p-4', interactive && 'transition-colors hover:bg-hover', className)}>
+    <div data-slot="stat" className={cn('flex min-w-0 flex-col gap-1 rounded-md border border-border bg-surface p-4 shadow-xs', interactive && 'transition-colors hover:bg-hover', className)}>
       <div className="flex items-center gap-1.5 text-small text-text-muted">
         {icon ? <Icon icon={icon} size="sm" /> : null}
         <span className="truncate">{label}</span>

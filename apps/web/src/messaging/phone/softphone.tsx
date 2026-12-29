@@ -552,8 +552,8 @@ export function Softphone() {
   const toggle = (inBar: boolean) => (
     <Button
       variant={live || ringing ? 'primary' : inBar ? 'ghost' : 'secondary'}
-      {...(inBar ? { size: 'icon' as const } : {})}
-      className={cn(inBar ? '' : 'size-11 rounded-full p-0', ringing && !live ? 'animate-pulse' : '')}
+      {...(inBar ? { size: 'icon-sm' as const } : {})}
+      className={cn('rounded-full', inBar ? !live && !ringing && 'bg-bar-phone text-surface hover:bg-bar-phone/90 hover:text-surface' : 'size-11 p-0', ringing && !live ? 'animate-pulse' : '')}
       aria-expanded={open}
       onPointerEnter={prepareDialer}
       onPointerDown={prepareDialer}

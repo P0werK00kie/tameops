@@ -101,7 +101,7 @@ test.describe('the app shell', () => {
     expect(sidebar?.x ?? 0).toBeGreaterThan(600);
   });
 
-  for (const [density, height] of [['compact', 28], ['comfortable', 32]] as const) {
+  for (const [density, height] of [['compact', 34], ['comfortable', 38]] as const) {
     test(`uses the ${density} menu height on a desktop`, async ({ page }) => {
       await open(page, '/s/preview/home', { density });
       const menu = page.getByRole('navigation', { name: 'Main menu' });

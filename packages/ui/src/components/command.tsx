@@ -87,7 +87,7 @@ export function CommandMenu<T extends CommandItem>({ open, onOpenChange, items, 
       }}
     >
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-text-secondary/60 backdrop-blur-lg" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
         <DialogPrimitive.Content
           data-slot="command-menu"
           aria-describedby={undefined}

@@ -23,14 +23,16 @@ export interface BrandProblem {
 }
 
 const HEX = /^#[0-9a-f]{6}$/i;
-// eslint-disable-next-line design/no-raw-styles -- the colour the brands module gives every new Brand
-const STOCK_ACCENT = '#1f6feb';
-
-export function chosenAccent(colours: BrandColours): boolean {
-  const accent = colours.light?.accent ?? colours.dark?.accent;
-  return accent !== undefined && accent.toLowerCase() !== STOCK_ACCENT;
-}
 const THEMES: Theme[] = ['light', 'dark'];
+
+// What a Brand colour is measured against. The server keeps the same table (crates/base/shared/src/brand_colours.rs),
+// so restyling the app never changes which colours a Brand may save.
+/* eslint-disable design/no-raw-styles -- fixed reference colours, shared with the server */
+const MEASURED: Record<Theme, Record<string, string>> = {
+  light: { bg: '#f1f1f1', surface: '#ffffff', text: '#333333', accent: '#155eef', 'accent-text': '#ffffff', 'accent-soft': '#eff4ff' },
+  dark: { bg: '#141414', surface: '#171717', text: '#ebebeb', accent: '#155eef', 'accent-text': '#ffffff', 'accent-soft': '#121b33' },
+};
+/* eslint-enable design/no-raw-styles */
 
 function channel(hex: string, offset: number): number {
   const c = parseInt(hex.slice(offset, offset + 2), 16) / 255;
@@ -49,8 +51,8 @@ export function contrastRatio(a: string, b: string): number {
 function resolve(theme: Theme, name: string, brand: BrandThemeColours): string {
   if (name === 'accent' && brand.accent) return brand.accent.toLowerCase();
   if (name === 'accent-text' && brand.accentText) return brand.accentText.toLowerCase();
-  const value = (colours[theme] as Record<string, string>)[name];
-  if (!value || !HEX.test(value)) throw new Error(`No opaque ${theme} colour named ${name} in the tokens`);
+  const value = MEASURED[theme][name];
+  if (!value) throw new Error(`No ${theme} colour named ${name} to measure a Brand colour against`);
   return value;
 }
 
@@ -71,7 +73,7 @@ export function checkBrandColours(brand: BrandColours): BrandProblem[] {
   return problems;
 }
 
-const ACCENT_WORDS: readonly string[] = [colours.light['accent-text'], colours.light.text].filter((text) => HEX.test(text));
+const ACCENT_WORDS: readonly string[] = [MEASURED.light['accent-text'], MEASURED.light['text']].filter((text) => text !== undefined);
 const onWords = (problem: BrandProblem): boolean => problem.foreground === 'accent-text' || problem.background === 'accent-text';
 
 function accentReading(accent: string): { text: string } | { problem: BrandProblem } {

@@ -57,14 +57,15 @@ export function TopBar({ account, live, wholeAccount = false, apple, assistantOp
           </TopBarRow.Provider>
         ) : null}
         {!below && title ? <h1 className="min-w-0 truncate text-heading text-text md:px-4">{title}</h1> : null}
-        <div className={cn('ms-auto flex h-top-bar shrink-0 items-center gap-1', under && 'md:absolute md:end-3 md:top-0')}>
+        <div className={cn('ms-auto flex h-top-bar shrink-0 items-center gap-1 md:gap-2', under && 'md:absolute md:end-3 md:top-0')}>
           {extra}
           <TopBarSlot />
           {onAssistant ? (
             <Tooltip label={t('shell.assistant.label')} shortcut={assistantKey}>
               <Button
-                variant={assistantOpen ? 'secondary' : 'ghost'}
-                size="icon"
+                variant="primary"
+                size="icon-sm"
+                className={cn('rounded-full', assistantOpen && 'ring-2 ring-accent-border')}
                 aria-label={t('shell.assistant.label')}
                 aria-pressed={assistantOpen}
                 aria-keyshortcuts={apple ? 'Meta+J' : 'Control+J'}
@@ -82,7 +83,7 @@ export function TopBar({ account, live, wholeAccount = false, apple, assistantOp
             <Menu>
               <MenuTrigger asChild>
                 <button type="button" className="tap-area inline-flex shrink-0 rounded-full pointer-coarse:relative pointer-coarse:ms-1" aria-label={t('shell.account.label', { name: account.userName })} data-testid="account-menu">
-                  <Avatar name={account.userName} size={28} />
+                  <Avatar name={account.userName} size={30} />
                 </button>
               </MenuTrigger>
               <MenuContent>

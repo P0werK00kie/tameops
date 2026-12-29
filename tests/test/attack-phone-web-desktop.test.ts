@@ -162,14 +162,14 @@ describe.each(THEMES)('on a desktop, %s', (theme) => {
     }
   }, 5 * 60_000);
 
-  it(`the top bar at 1440 ${theme} keeps Needs attention's and Notifications' counts beside their icons, in the row`, async () => {
+  it(`the top bar at 1440 ${theme} keeps Needs attention's and Notifications' counts on the corner of their round buttons`, async () => {
     const { page, theme: seenTheme } = await opened(browser, 'conversations', { theme, desktop: true, as: 'Acme Admin' });
     try {
       await visible(page.getByTestId('conversation-row').first());
       const beside = async (id: string) => {
         for (let i = 0; i < 80; i++) {
-          const got = await page.evaluate<{ placed: string; after: boolean } | null>(
-            `(() => { const b = document.querySelector('[data-testid="${id}"]'); const badge = b && [...b.querySelectorAll('span')].find((s) => /\\d/.test(s.textContent || '') && !s.querySelector('span')); const icon = b && b.querySelector('svg'); if (!badge || !icon) return null; return { placed: getComputedStyle(badge).position, after: badge.getBoundingClientRect().left >= icon.getBoundingClientRect().right }; })()`,
+          const got = await page.evaluate<{ placed: string; onCorner: boolean } | null>(
+            `(() => { const b = document.querySelector('[data-testid="${id}"]'); const badge = b && [...b.querySelectorAll('span')].find((s) => /\\d/.test(s.textContent || '') && !s.querySelector('span')); const icon = b && b.querySelector('svg'); if (!badge || !icon) return null; return { placed: getComputedStyle(badge).position, onCorner: badge.getBoundingClientRect().right > icon.getBoundingClientRect().right && badge.getBoundingClientRect().top < icon.getBoundingClientRect().top }; })()`,
           );
           if (got) return got;
           await new Promise((resolve) => setTimeout(resolve, 250));
@@ -181,8 +181,8 @@ describe.each(THEMES)('on a desktop, %s', (theme) => {
       await shot(page, `desktop-top-bar-${theme}`);
       expect({ theme: seenTheme, attention, notifications, sideways: await sideways(page, OVERLAY) }).toEqual({
         theme,
-        attention: { placed: 'static', after: true },
-        notifications: { placed: 'static', after: true },
+        attention: { placed: 'absolute', onCorner: true },
+        notifications: { placed: 'absolute', onCorner: true },
         sideways: [],
       });
     } finally {
